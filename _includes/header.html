@@ -1,21 +1,24 @@
 <header id="header">
-	<span style="top: 5px"><a href="{% link index.html %}"><img src="/assets/logos/Understory_logo_ primary_ white.png" alt="Understory logo" style="height: 20px; width: auto"/></a></span>
+	<span style="top: 5px">
+		<a href="{% link index.html %}">
+			<picture>
+				<!-- Mobile logo (screens 425px and smaller) -->
+				<source media="(max-width: 425px)" srcset="{{ '/assets/logos/Understory_logo_emblem_white.png' | relative_url }}">
+				
+				<!-- Desktop logo (default fallback) -->
+				<img src="{{ '/assets/logos/Understory_logo_primary_white.png' | relative_url }}" alt="Understory logo" style="height: 20px; width: auto">
+			</picture>
+		</a>
+	</span>
 	<nav id="nav">
-		<ul>
-			<li class="special">
-				<a href="#menu" class="menuToggle"><span>Menu</span></a>
-				<div id="menu">
-					<ul>
-						{%- for navlink in site.data.navigation -%}
-						<li>
-							<a href="{% link {{ navlink.pagelink }} %}">
-								<h3>{{ navlink.title }}</h3>
-							</a>
-						</li>
-						{%- endfor -%}
-					</ul>
-				</div>
-			</li>
-		</ul>
+			<ul>
+				{% if page.layout == 'index' %}
+					<li><a href="#how-it-works" class="scrolly">Approach</a></li>
+					<li><a href="#about" class="scrolly">About</a></li>
+					<li><a href="#cta" class="button primary small scrolly">Book a Call</a></li>
+				{% else %}
+					<li><a href="{% link index.html %}">← Back to Home</a></li>				
+				{% endif %}
+			</ul>
 	</nav>
 </header>

@@ -5,62 +5,125 @@
 layout: index
 ---
 <!-- Banner -->
-<section id="banner">
+<section id="banner" class="wrapper">
 	<div class="inner">
-		<h2><image src="/assets/images/whats_your_understory_white.png" alt="What's Your Understory?" style="height: auto; width: 100%; max-width: 350px" /></h2>
-		<br/>
-		<br/>
-		<p>{{ site.description }}</p>
-		<a href="#one" class="more scrolly">Learn More</a>
+		<div class="row">
+			<div class="col-8 col-7-large col-12-medium">
+				<h1>Great strategy stalls when daily habits work against it.</h1>
+				<p class="hero-subtitle">You've hit an invisible ceiling. Let's find what's stuck so your people and impact can thrive.</p>
+				<ul class="actions" style="justify-content: center">
+					<li><a href="https://calendar.app.google/pf1m1keYAErtFceh8" class="button fit primary">Book a 30-Minute Call</a></li>
+				</ul>
+				<small>Free. No prep. You leave with one bottleneck named.</small>
+			</div>
+			<div class="col-4 col-5-large col-12-medium hero-photo">
+				<img src="/assets/images/headshot.jpeg" alt="Headshot of Jesse, founder of Understory Consulting">
+				<p>Jesse DeRose, Understory Founder.</p>
+			</div>
+		</div>
 	</div>
 </section>
 
-<section id="one" class="wrapper alt style1">
-	<section class="spotlight">
-		<div class="image"><img src="/assets/images/consulting_splash_image.png" alt="A frog showing a porcupine hidden things in their surroundings." style="margin:auto; height: auto; width: 100%; max-width: 275px"/></div><div class="content">
-			<h2>Organizational Consulting</h2>
-			<p>Revealing the hidden systems and habits that give your organization and its people the clarity and capacity to flourish.</p>
-			<ul class="actions stacked">
-                <li><a href="{% link services.html %}#consulting" class="button fit primary">Learn more</a></li>
-            </ul>
+<!-- Pain Points -->
+<section id="one" class="wrapper style1">
+	<div class="inner">
+		<div class="row">
+			<div class="col-8 col-7-large col-12-medium">
+				<h2>Sound familiar?</h2>
+				<br/>
+				<ul class="feature-list">
+					<li><i class="fa-solid fa-leaf"></i> <h3>"Our team is busy but we're not all pulling in the same direction."</h3></li>
+					<li><i class="fa-solid fa-leaf"></i> <h3>"We keep talking about 'culture change' but nothing actually changes."</h3></li>
+					<li><i class="fa-solid fa-leaf"></i> <h3>"We have a great strategic plan on paper, but it never actually gets implemented."</h3></li>
+				</ul>
+				<p>Every month this lingers costs you focus, trust, and good people. The cause is rarely the plan--it's what happens between meetings.</p>
+			</div>
+			<div class="col-4 col-5-large col-12-medium splash-image-col">
+				<img src="/assets/images/consulting_splash_image.png" alt="A frog showing a porcupine hidden things in their surroundings." style="margin:auto; height: auto; width: 100%; max-width: 275px"/>
+			</div>
 		</div>
-	</section>
-	<section class="spotlight">
-		<div class="image"><img src="/assets/images/coaching_splash_image.png" alt="A badger guiding a rabbit on a journey." style="margin:auto; height: auto; width: 100%; max-width: 275px" /></div><div class="content">
-			<h2>Executive and Career Coaching</h2>
-			<p>A dedicated thought partner to help you navigate what's beneath the surface, lead with clarity, and ultimately flourish.</p>
-			<ul class="actions stacked">
-                <li><a href="{% link services.html %}#coaching" class="button fit primary">Learn more</a></li>
-            </ul>
-		</div>
-	</section>
-	<section class="spotlight">
-		<div class="image"><img src="/assets/images/headshot.jpeg" alt="Headshot of Understory Consulting Founder" style="margin:auto; height: auto; width: 100%; max-width: 300px" /></div><div class="content">
-			<h2>About Me</h2>
-			<p>Most of what drives a team's performance isn't found in formal strategy decks, it's deep within daily workflows, unspoken norms, and operational blind spots. I partner with leaders to bring those submerged layers into focus, diagnosing what's stalling progress and building the purposeful infrastructure needed for the organization and its people to flourish.</p>
-			<ul class="actions stacked">
-                <li><a href="{% link about.html %}" class="button fit primary">More about me</a></li>
-            </ul>
-		</div>
-	</section>
+	</div>
 </section>
 
-<section class="wrapper style5">
+<!-- How It Works (Combined into one cohesive section) -->
+<section id="how-it-works" class="wrapper style5 understory-top">
     <div class="inner">
-        <h2>Who I've partnered with</h2>
-			{%- for client in site.data.clients -%}
-			<img src="{{ client.logo }}" alt="{{ client.name }}" class="logo-wall_logo" {{ client.style }} />
-			{%- endfor -%}
+        <h2>Why Good Strategies Stall</h2>
+		<p>Above the surface is what your board and funders see: the strategic plan, the impact metrics, the annual report.</p>
+	</div>
+</section>
+<div class="understory-bridge">
+	<img src="/assets/images/understory_metaphor.png" alt="Above and below the surface organizational understory diagram" />
+</div>
+<section class="wrapper style1 understory-bottom">
+    <div class="inner">
+		<h2>Your Understory</h2>
+		<p>Below the surface is your <strong>understory</strong>—the daily norms and internal systems that decide whether your mission flourishes or your team burns out. I help your team strengthen three things beneath the surface:</p>
+		<div class="row gtr-uniform">
+			<div class="col-4 col-12-small">
+				<div style="border-top: solid 2px; padding-top: 1em;">
+					<h3>Priorities</h3>
+					<p>Find the root bottleneck, not just the loudest symptom.</p>
+				</div>
+			</div>
+			<div class="col-4 col-12-small">
+				<div style="border-top: solid 2px; padding-top: 1em;">
+					<h3>Habits</h3>
+					<p>Shift the everyday habits slowing your team down.</p>
+				</div>
+			</div>
+			<div class="col-4 col-12-small">
+				<div style="border-top: solid 2px; padding-top: 1em;">
+					<h3>Systems</h3>
+					<p>Build lightweight workflows so alignment sticks.</p>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<!-- Social Proof + About + Coaching -->
+<section id="about" class="wrapper style3">
+	<div class="inner">
+		<div class="row aln-middle">
+			<div class="col-6 col-12-medium">
+				<h2>Why leaders partner with me</h2>
+				<p>I pair 10 years of hands-on tech experience and a Stanford master's in Management Science & Engineering with a theater background, so I know how to read a room, build trust, and use a bit of play to help your team uncover what's really stuck.</p>
+				<p>Then, I teach your team how to work through those bottlenecks themselves, so progress lasts long after we wrap up.</p>
+				<p><strong>My rule is simple: leave it better than you found it.</strong></p>
+			</div>
+			<div class="col-6 col-12-medium">
+				<div class="box">
+					<img src="/assets/images/coaching_splash_image.png" alt="A badger guiding a rabbit on a journey." style="display: block; margin: 0 auto 1.5em auto; height: auto; width: 100%; max-width: 240px;" />
+					<h3>Leading on your own?</h3>
+					<p>I also work 1-on-1 as a dedicated thought partner in your corner. Together, we'll talk through tough decisions so you don't have to carry them alone.</p>
+					<p><a href="https://calendar.app.google/pf1m1keYAErtFceh8">Start with a 30-minute call</a>. We'll talk through what's stuck and map out your best next step.</p>
+				</div>
+			</div>
+		</div>
+
+		<!-- Credibility Logo Strip -->
+		<div style="margin-top: 3em; padding-top: 2em; text-align: center;">
+			<h3 style="font-size: 0.95em; letter-spacing: 0.12em; opacity: 0.8; margin-bottom: 2em;">
+				Teams &amp; organizations I've worked with
+			</h3>
+			<div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2.5em;">
+				<img src="/assets/logos/Logo-ShadowPower.png" alt="ShadowPower" style="max-height: 65px; width: auto;" />
+				<img src="/assets/logos/Logo-Support4Recovery.png" alt="Support4Recovery" style="max-height: 65px; width: auto;" />
+				<img src="/assets/logos/Logo-VillageImaging.png" alt="VillageImaging" style="max-height: 65px; width: auto;" />
+				<img src="/assets/logos/Logo-WIFSFBA.png" alt="Women in Film SF Bay Area" style="max-height: 65px; width: auto;" />
+			</div>
+		</div>
 	</div>
 </section>
 
 <section id="cta" class="wrapper style2">
-	<div class="inner">
-		<header>
-			<h2><image src="/assets/images/find_your_understory_white.png" alt="Find Your Understory" style="height: 100px; width: auto" /></h2>
-		</header>
-		<ul class="actions">
-			<li><a href="https://calendar.app.google/pf1m1keYAErtFceh8" class="button fit primary">Book a Call</a></li>
-		</ul>
+	<div class="inner" style="display: block; text-align: center; max-width: 30em;">
+		<img src="/assets/images/find_your_understory_white.png" alt="Find Your Understory" style="height: 100px; width: auto; margin-bottom: 1.25em;" />
+		<p style="margin-bottom: 1.5em;">Ready to see what's happening beneath the surface? Let's spend 30 minutes uncovering what's holding your team back.</p>
+		<div style="margin-bottom: 0.75em;">
+			<a href="https://calendar.app.google/pf1m1keYAErtFceh8" class="button primary">Book a 30-Minute Call</a>
+		</div>
+		<p style="font-size: 0.85em; opacity: 0.85; margin-top: 0.75em; margin-bottom: 0;">Free. No prep. You leave with one bottleneck named.</p>
 	</div>
 </section>

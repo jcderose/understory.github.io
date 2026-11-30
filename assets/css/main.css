@@ -202,7 +202,7 @@ input, select, textarea {
 		}
 		
 	h2 {
-		font-size: 1.35em;
+		font-size: 1.5em;
 		line-height: 1.75em;
 	}
 
@@ -3526,6 +3526,7 @@ input, select, textarea {
 			position: absolute;
 			right: 0;
 			top: 0;
+			right: 0.5em;
 		}
 
 			#header nav > ul {
@@ -3651,6 +3652,9 @@ input, select, textarea {
 
 		#banner h1 {
 			font-size: 2.5em;
+			margin-bottom: 0.75em; /* Adjust to taste */
+			line-height: 1.25em;
+			max-width: 22ch;
 		}
 
 			#banner h1:before, #banner h1:after, 
@@ -3785,6 +3789,29 @@ input, select, textarea {
 
 		}
 
+		/* Suggested by Gemini */
+		/* Fix stacked alignment and height between 737px and 980px (the medium breakpoint) */
+		@media screen and (max-width: 980px) {
+			#banner {
+				height: auto;
+				min-height: 100vh;
+				padding: 6em 2em 4em 2em;
+			}
+
+			#banner > .row {
+				margin-left: 0;
+				width: 100%;
+			}
+
+			#banner > .row > * {
+				padding-left: 0;
+			}
+
+			.hero-photo {
+				margin-top: 2.5em;
+			}
+		}
+
 	body.is-preload #banner h1, 
 	body.is-preload #banner h2 {
 		-moz-transform: scale(0.95);
@@ -3809,6 +3836,42 @@ input, select, textarea {
 
 	body.is-preload #banner:after {
 		opacity: 1;
+	}
+
+	/* Hero Photo (inside #banner) */
+	.hero-photo {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+	}
+
+	.hero-photo img {
+		width: 100%;
+		max-width: 280px;
+		aspect-ratio: 1 / 1;
+		object-fit: cover;
+		border-radius: 50%;
+		border: 4px solid #efece4;
+		outline: 1px solid #efece4;
+		outline-offset: 8px;
+	}
+
+	#banner .hero-photo p {
+		margin: 26px 0 0 0;
+		font-size: 1rem;
+		/* Uncomment below if you don't want #banner p's uppercase/wide-tracking style on the caption: */
+		letter-spacing: normal;
+		text-transform: none;
+	}
+
+	#banner .hero-subtitle {
+		max-width: 40ch;
+		margin: 0 auto 2.25em auto;
+		text-transform: none;
+		letter-spacing: 0.02em;
+		font-size: 1.15em;
+		line-height: 1.6em;
 	}
 
 /* CTA */
@@ -4076,9 +4139,104 @@ input, select, textarea {
 
 	/* Client Logo Wall */
 	.logo-wall_logo {
-		margin: auto; 
 		height: auto; 
 		width: 100%; 
 		margin: 50px; 
 		vertical-align: middle;
 	}
+
+/* Gemini's recommendation for custom bordered "sound familiar?" list on homepage */
+ul.feature-list {
+	list-style: none;
+	padding-left: 0;
+}
+
+ul.feature-list li {
+	padding: 1em 0;
+	border-top: solid 1px #EFECE4;
+	display: flex;
+	align-items: baseline;
+	gap: 0.65em;
+}
+
+ul.feature-list li:last-child {
+	border-bottom: solid 1px #EFECE4;
+}
+
+/* Gemini's recommendation for header links */
+#header nav > ul {
+	display: flex;
+	align-items: center;
+	height: 100%;
+	margin: 0;
+}
+
+#header nav > ul > li > a.button.small {
+	height: 2.25em;
+	line-height: 2.25em;
+	padding: 0 1.25em;
+}
+
+@media screen and (max-width: 736px) {
+	#header nav > ul > li {
+		margin-left: 0.75em;
+		font-size: 0.85em;
+	}
+}
+
+.splash-image-col {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+.splash-image-col img {
+	width: 100%;
+	max-width: 275px;
+	height: auto;
+}
+
+/* Understory Image Seamless Transition */
+.wrapper.style5.understory-top {
+	padding-bottom: 1.5em;
+	color: #495131;
+}
+
+.wrapper.style5.understory-top h2,
+.wrapper.style5.understory-top strong {
+	color: #495131;
+}
+
+.wrapper.style5.understory-top p {
+	margin-bottom: 0;
+}
+
+.understory-bridge {
+	width: 100%;
+	background: linear-gradient(to bottom, #efece4 45%, #495131 45%);
+	line-height: 0;
+	margin-top: -1px; /* Seals any sub-pixel gap above the bridge */
+}
+
+.understory-bridge img {
+	display: block;
+	width: 100%;
+	max-width: 60em;
+	height: auto;
+	margin: 0 auto;
+	clip-path: inset(2px 0 0 0); /* Trims 2px off the top edge to hide crop artifacts */
+}
+
+.wrapper.style1.understory-bottom {
+	padding-top: 1.5em;
+}
+
+@media screen and (max-width: 980px) {
+	.wrapper.style5.understory-top {
+		padding-bottom: 1.25em;
+	}
+
+	.wrapper.style1.understory-bottom {
+		padding-top: 1.25em;
+	}
+}
