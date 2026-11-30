@@ -32,6 +32,13 @@ google_analytics_id: 'G-QQWC38YPSL'
 #github_username:  jekyll
 linkedin_url: 'https://www.linkedin.com/company/understory-consulting-llc'
 
+# For JSON-LD schema
+logo: "/assets/logos/Understory_logo_emblem_white.png"
+social_image: "/assets/logos/Understory_logo_primary_white.png"
+site_name: "Understory Consulting"
+og_title: "Organizational Strategy & Leadership"
+schema_description: "Organizational consulting and executive coaching to eliminate operational friction and build purposeful infrastructure for mission-driven leaders."
+
 # Build settings
 theme: minima
 plugins:

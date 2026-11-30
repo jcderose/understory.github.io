@@ -1,0 +1,112 @@
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "{{ '/' | absolute_url }}#website",
+        "url": "{{ '/' | absolute_url }}",
+        "name": {{ site.site_name | jsonify }},
+        "alternateName": [
+          "Find Your Understory",
+          "findyourunderstory.com"
+        ],
+        "description": {{ site.schema_description | jsonify }},
+        "publisher": {
+          "@id": "{{ '/' | absolute_url }}#organization"
+        }
+      },
+      {
+        "@type": "ProfessionalService",
+        "@id": "{{ '/' | absolute_url }}#organization",
+        "name": "Understory Consulting, LLC",
+        "alternateName": "Find Your Understory",
+        "url": "{{ '/' | absolute_url }}",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "{{ site.logo | absolute_url }}",
+          "width": 236,
+          "height": 293
+        },
+        "image": "{{ site.social_image | absolute_url }}",
+        "description": {{ site.schema_description | jsonify }},
+        "founder": {
+          "@type": "Person",
+          "name": "Jesse DeRose",
+          "sameAs": [
+            "https://www.linkedin.com/in/jessederose"
+          ]
+        },
+        "knowsAbout": [
+          "Organizational Consulting",
+          "Executive Coaching",
+          "Career Coaching",
+          "Organizational Change Management",
+          "Leadership Development",
+          "Theory of Change"
+        ],
+        "sameAs": [
+          "{{ site.linkedin_url }}"
+        ],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Consulting & Coaching Services",
+          "itemListElement": [
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Organizational Consulting"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Executive and Career Coaching"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Workshops for Entrepreneurs and Individuals"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "@type": {{ page.schema_type | default: "WebPage" | jsonify }},
+        "@id": "{{ page.url | absolute_url }}#webpage",
+        "url": "{{ page.url | absolute_url }}",
+        "name": {{ page.title | default: site.title | jsonify }},
+        {% if page.description %}"description": {{ page.description | jsonify }},{% endif %}
+        "isPartOf": {
+          "@id": "{{ '/' | absolute_url }}#website"
+        }{% if page.url == '/' %},
+        "about": {
+          "@id": "{{ '/' | absolute_url }}#organization"
+        }{% endif %}
+      }{% unless page.url == '/' %},
+      {
+        "@type": "BreadcrumbList",
+        "@id": "{{ page.url | absolute_url }}#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "{{ '/' | absolute_url }}"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": {{ page.title | default: page.name | jsonify }},
+            "item": "{{ page.url | absolute_url }}"
+          }
+        ]
+      }{% endunless %}
+    ]
+  }
+</script>

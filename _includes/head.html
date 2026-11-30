@@ -15,10 +15,12 @@
 {%- if page.seo_title -%}
 	<meta name="og:title" content="{{ page.seo_title }}" />
 {%- else -%}
-	<meta name="og:title" content="{{ site.title }}" />
+	<meta name="og:title" content="{{ site.og_title }}" />
 {%- endif -%}
 	<meta name="og:image" content="/assets/images/Understory_emblem thumbnail_ 4.png" />
 	<meta name="og:url" content="{{ site.url }}">
+
+	{%- include schema.html -%}
 </head>
 
 <!-- Google tag (gtag.js) -->
