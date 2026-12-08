@@ -21,6 +21,8 @@
 	<meta name="og:url" content="{{ site.url }}">
 
 	{%- include schema.html -%}
+
+	<link rel="canonical" href="{{ site.url }}{{ page.url | replace:'index.html',''}}">
 </head>
 
 <!-- Google tag (gtag.js) -->
